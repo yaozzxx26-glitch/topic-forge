@@ -1,0 +1,26 @@
+{
+  "name": "topic-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "短视频选题拆解台：钩子检测、赛道拥挤度、历史数据校准、排期与批量诊断",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "demo": "node scripts/demo.mjs",
+    "report": "node scripts/report.mjs",
+    "test": "node test/run-all.mjs"
+  },
+  "keywords": [
+    "short-video",
+    "content-strategy",
+    "hook-analysis",
+    "content-calendar",
+    "zero-dependency"
+  ],
+  "author": "YG",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+package-lock.json
+.DS_Store
+.vscode/
+.idea/
+*.log
+_site/
+
+# 本地工具，不进仓库
+.tools/
+upload-to-github.ps1

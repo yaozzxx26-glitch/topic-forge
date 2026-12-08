@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Topic Forge · 短视频选题拆解台</title>
+    <meta
+      name="description"
+      content="把一批短视频选题拆成钩子、共鸣、信息密度、完播潜力、可执行性、差异化六个维度，用你自己的历史数据校准权重，再排出可执行的更新计划。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Topic Forge · 短视频选题拆解台" />
+    <meta
+      property="og:description"
+      content="选题打分、钩子改写、历史数据校准、排期表 —— 纯前端、零依赖、数据不出浏览器。"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bdb'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">T</span>
+          <span>Topic Forge</span>
+          <span class="brand__sub">选题拆解台</span>
+        </div>
+        <nav class="tabs" id="tabs" aria-label="主导航"></nav>
+        <div class="topbar__spacer"></div>
+        <div class="topbar__meta" id="topbar-meta"></div>
+      </div>
+    </header>
+
+    <main class="page" id="view"></main>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/ui/app.js"></script>
+  </body>
+</html>
