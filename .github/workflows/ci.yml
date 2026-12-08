@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax check every module
+        run: |
+          set -e
+          for file in $(find src scripts test -name '*.js' -o -name '*.mjs'); do
+            node --check "$file"
+          done
+
+      - name: Unit tests
+        run: node test/run-all.mjs
+
+      - name: Smoke test the static server
+        run: |
+          node scripts/serve.mjs --port 4174 &
+          SERVER=$!
+          trap 'kill $SERVER' EXIT
+          sleep 1
+          for path in / /src/ui/app.js /data/topics.jsonl /data/history.csv; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:4174$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
+          curl -sI http://127.0.0.1:4174/data/topics.jsonl | grep -qi 'application/jsonl'
+          curl -sI http://127.0.0.1:4174/src/ui/app.js | grep -qi 'text/javascript'
